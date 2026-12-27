@@ -1,49 +1,53 @@
 # Movie Recommendation System
 
-This project applies **AI techniques** to recommend movies based on similarity in genres, keywords, cast, and crew. It implements **TF-IDF** and **Cosine Similarity** for recommendation.
+Recommends five similar movies for any title in the TMDB 5000 dataset. It compares each movie's overview, genres, keywords, top cast and director.
 
-## Features
+## How it works
 
-- **Content-Based Filtering**: Suggests movies based on metadata.
-- **Text Processing**: Extracts key features from movie descriptions.
-- **Similarity Computation**: Uses **Cosine Similarity** for accurate recommendations.
-- **Example Testing**: Tested with movies like *Avatar* and *Batman Begins*.
+1. **Combine:** each movie's overview, genres, keywords, first three cast members and director become one set of tags.
+2. **Clean:** words are reduced to their stems with NLTK's Porter stemmer.
+3. **Vectorize:** the tags become word-count vectors with scikit-learn's `CountVectorizer` (5,000 words).
+4. **Compare:** cosine similarity finds the five closest movies.
 
-## Technologies Used
+```python
+recommend('Batman Begins')
+```
 
-- **Python**
-- **NumPy**, **Pandas**
-- **Scikit-Learn**
-- **NLTK** (for Natural Language Processing)
-- **Streamlit** (for future web deployment)
-- **Heroku** (for future hosting)
+The repository also includes two small experiments that predict a movie's revenue from its budget, popularity, runtime and votes.
 
-## Installation & Usage
+## Files
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/jawadurrehman48/Movie-Recommendation-System.git
-   ```
+| File | Contents |
+|---|---|
+| `Final Code.ipynb` | The recommendation system |
+| `KNN.py` | Revenue prediction with K-nearest neighbors |
+| `Neural Network.py` | Revenue prediction with a neural network |
+| `tmdb_5000_movies.csv`, `tmdb_5000_credits.csv` | The dataset |
 
-2. Navigate to the project directory:
-   ```bash
-   cd Movie-Recommendation-System
-   ```
+## Run it
 
-3. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+You need Python 3.
 
-4. Run the recommendation script:
-   ```bash
-   python recommend.py
-   ```
+```bash
+git clone https://github.com/jawadurrehman48/Movie-recommendation-system.git
+cd Movie-recommendation-system
+pip install numpy pandas scikit-learn nltk matplotlib notebook
+jupyter notebook "Final Code.ipynb"
+```
 
-## Results & Analysis
+Run all the cells, then call `recommend('Movie Title')` with a title from the dataset.
 
-This project successfully recommends movies based on metadata. Future improvements include **an interactive UI using Streamlit** and **deployment on Heroku**.
+To run the revenue experiments:
 
-## Contribution
+```bash
+python KNN.py
+python "Neural Network.py"
+```
 
-Contributions are welcome! Feel free to fork this repository, open issues, or submit pull requests.
+## Built with
+
+Python · pandas · NumPy · scikit-learn · NLTK · Matplotlib
+
+## Author
+
+[Jawad Ur Rehman](https://github.com/jawadurrehman48)
